@@ -14,10 +14,6 @@
           {
             "type": "SYMBOL",
             "name": "rchunk"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "rinline"
           }
         ]
       }
@@ -63,7 +59,7 @@
         }
       ]
     },
-    "rinline": {
+    "_rinline": {
       "type": "SEQ",
       "members": [
         {
@@ -342,6 +338,10 @@
             {
               "type": "SYMBOL",
               "name": "latex_comment"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "_rinline"
             }
           ]
         }

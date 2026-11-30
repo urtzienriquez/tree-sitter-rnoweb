@@ -9,11 +9,9 @@ Back again! We all know that 1 + 1 = \Sexpr{}.
 ---
 
 (source_file
-	(latex)
-	(rinline
+	(latex
 		(command_name)
 	)
-	(latex)
 )
 
 ==================
@@ -27,12 +25,10 @@ Back again! We all know that 1 + 1 = \Sexpr{1 + 1}.
 ---
 
 (source_file
-	(latex)
-	(rinline
+	(latex
 		(command_name)
 		(renv_content)
 	)
-	(latex)
 )
 
 ==================
@@ -53,15 +49,46 @@ Hello world
 ---
 
 (source_file
-	(latex)
-	(rinline
+	(latex
+		(command_name)
+		(renv_content)
 		(command_name)
 		(renv_content)
 	)
-	(latex)
-	(rinline
+)
+
+==================
+Sexpr inside inline math (part of the LaTeX around it: the formula stays whole)
+==================
+
+grassland sites held \Sexpr{more("habitatgrassland")}\% more ($p \Sexpr{pval(co["habitatgrassland", "Pr(>|z|)"])}$), and the 95th percentile was \Sexpr{subset(d, x > 1)$pct95}.
+
+---
+
+(source_file
+	(latex
+		(command_name)
+		(renv_content)
+		(command_name)
+		(renv_content)
 		(command_name)
 		(renv_content)
 	)
-	(latex)
+)
+
+==================
+Sexpr alone in a formula (its braces left to LaTeX: "${}$", not "$$")
+==================
+
+median relative bias $\Sexpr{cq("F", "Fecundity", "cur", "med_rel_bias", 1)}$\%) and $+\Sexpr{x}$.
+
+---
+
+(source_file
+	(latex
+		(command_name)
+		(renv_content)
+		(command_name)
+		(renv_content)
+	)
 )

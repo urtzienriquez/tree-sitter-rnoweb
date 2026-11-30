@@ -101,3 +101,14 @@ require("conform").setup({
   },
 })
 ```
+
+## Tests
+
+```sh
+tree-sitter test                   # the parser: test/corpus/
+tree-sitter build -o build/rnoweb.so && nvim --headless --clean -l test/injections.lua build/rnoweb.so
+```
+
+The second checks what the injected parsers read, with Neovim's `latex` and `r` parsers: the LaTeX around
+`\Sexpr{}` stays whole (a formula or environment around one, a formula of one alone) and never sees
+the code, whose `$` would open a formula.

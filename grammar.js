@@ -20,7 +20,6 @@ module.exports = grammar({
                 choice(
                     $.latex,
                     $.rchunk,
-                    $.rinline,
                 )
             ),
 
@@ -33,7 +32,7 @@ module.exports = grammar({
                 '@'
             ),
 
-        rinline: $ =>
+        _rinline: $ =>
             seq(
                 field("Sexpr", $.command_name),
                 "{",
@@ -96,9 +95,13 @@ module.exports = grammar({
                   /[^,>\s]+/
                 ),
 
+        // A \Sexpr{} is part of the LaTeX around it: its name and its R code are children of the
+        // latex node, which an injection leaves out, while its braces stay in. So the LaTeX parser
+        // reads "($p {}$)" and "${}$" (a formula or an environment around a \Sexpr stays whole, and
+        // a formula of a \Sexpr alone isn't "$$"), and never the R code (whose $ would open one)
         latex: $ =>
             prec.right(repeat1(
-                choice($._latex_word, $.latex_comment),
+                choice($._latex_word, $.latex_comment, $._rinline),
             )),
     },
 });

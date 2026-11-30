@@ -2,13 +2,28 @@
   {
     "type": "latex",
     "named": true,
-    "fields": {},
+    "fields": {
+      "Sexpr": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "command_name",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
       "required": false,
       "types": [
         {
           "type": "latex_comment",
+          "named": true
+        },
+        {
+          "type": "renv_content",
           "named": true
         }
       ]
@@ -131,32 +146,6 @@
     "fields": {}
   },
   {
-    "type": "rinline",
-    "named": true,
-    "fields": {
-      "Sexpr": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "command_name",
-            "named": true
-          }
-        ]
-      }
-    },
-    "children": {
-      "multiple": false,
-      "required": false,
-      "types": [
-        {
-          "type": "renv_content",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "source_file",
     "named": true,
     "root": true,
@@ -171,10 +160,6 @@
         },
         {
           "type": "rchunk",
-          "named": true
-        },
-        {
-          "type": "rinline",
           "named": true
         }
       ]

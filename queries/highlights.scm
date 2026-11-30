@@ -7,6 +7,6 @@
 (renv_val) @string
 (renv_engine_key) @type
 
-(rinline (command_name) @module)
+(command_name) @module
 
 (latex_comment) @comment

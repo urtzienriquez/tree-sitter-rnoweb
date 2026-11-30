@@ -14,8 +14,8 @@
  (#set! injection.language "r")
  (#set! injection.combined))
 
-; Inline R Expressions (Sexpr)
-((rinline
+; Inline R Expressions (Sexpr: its code, a child of the latex around it)
+((latex
     (renv_content) @injection.content)
  (#set! injection.language "r"))
 
